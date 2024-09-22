@@ -22,9 +22,10 @@ const MemberDataTable = () => {
       useEffect(() => {
         const fetchMembers = async () => {
             try {
-                //const response = await axios.get('http://3.35.81.206:18080/member/memberManage');
-                const response = await axios.get('http://localhost:18080/member/memberManage');
-                
+                // const response = await axios.get('http://3.35.81.206:18080/member/memberManage');
+                // const response = await axios.get('http://localhost:18080/member/memberManage');
+                const response = await axios.get(`${process.env.REACT_APP_API_URL}/member/memberManage`);
+
                 console.log(response);
                 setMembers(response.data); // assuming the API returns an array of members
             } catch (error) {
