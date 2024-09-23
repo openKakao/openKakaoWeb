@@ -7,9 +7,4 @@ export default defineConfig({
   server: {
     port : 8080
   },
-  define: {
-    'process.env': {
-      REACT_APP_API_URL: JSON.stringify(process.env.REACT_APP_API_URL || 'http://localhost:18080'),
-    },
-  },
 });

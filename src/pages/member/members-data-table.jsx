@@ -1,9 +1,11 @@
-import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
-import axios from 'axios';
+import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
 import React, { useEffect, useState } from 'react'
-
+import axios from 'axios'
 const MemberDataTable = () => {
     const [members, setMembers] = useState([]);
+    const [error, setError] = useState(null); // Error state
+    const [loading, setLoading] = useState(true); // Loading state
+
     // const members = [
     //     {
     //       no: 1,
@@ -22,14 +24,18 @@ const MemberDataTable = () => {
       useEffect(() => {
         const fetchMembers = async () => {
             try {
-                // const response = await axios.get('http://3.35.81.206:18080/member/memberManage');
-                // const response = await axios.get('http://localhost:18080/member/memberManage');
-                const response = await axios.get(`${process.env.REACT_APP_API_URL}/member/memberManage`);
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/member/memberManage`);
 
-                console.log(response);
-                setMembers(response.data); // assuming the API returns an array of members
+                if (Array.isArray(response.data)) {
+                    setMembers(response.data);
+                } else {
+                    setError('멤버 데이터 조회 실패');
+                }
             } catch (error) {
-                console.error('Failed to fetch members:', error);
+                console.error('멤버 데이터 조회 실패:', error);
+                setError('멤버 데이터 조회 실패. 잠시 후 다시 시도하거나 관리자에게 문의해주세요.');
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -45,6 +51,18 @@ const MemberDataTable = () => {
         // 멤버 삭제 처리 로직
         console.log(`Delete member with no: ${no}`);
     };
+
+    if (loading) {
+        return <Typography>Loading...</Typography>;
+    }
+
+    if (error) {
+        return <Typography color="error">{error}</Typography>;
+    }
+
+    if (members.length === 0) {
+        return <Typography>No members found.</Typography>;
+    }
     return (
         <Box className="table_area" sx={{ marginTop: '15px' }}>
             <Table stickyHeader className="table table-bordered table-striped" sx={{ width: '100%', '& .MuiTableCell-root': { fontSize: '0.875rem', padding: '6px' } }}>
