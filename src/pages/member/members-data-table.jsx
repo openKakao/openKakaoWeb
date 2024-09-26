@@ -6,21 +6,6 @@ const MemberDataTable = () => {
     const [error, setError] = useState(null); // Error state
     const [loading, setLoading] = useState(true); // Loading state
 
-    // const members = [
-    //     {
-    //       no: 1,
-    //       member: '무채 31 경기 남',
-    //       name: '무채',
-    //       gender: 0, // 0: 남, 1: 여
-    //       home_flag: 1, // 예시: 1 = 바나나/복숭아, 0 = 비둘기/병아리
-    //       rest_flag: 1, // 1: 휴식, 0: 휴식 아님
-    //       ban_flag: 1, // 1: 정지, 0: 정지 아님
-    //       twoNum_flag: 0, // 1: 투넘버, 0: 투넘버 아님
-    //       dawn_flag: 0, // 1: 새벽러, 0: 새벽러 아님
-    //     },
-    //     // 다른 멤버 데이터 추가
-    //   ];
-
       useEffect(() => {
         const fetchMembers = async () => {
             try {
