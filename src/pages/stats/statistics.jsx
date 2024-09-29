@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/ko'; // 한글 로케일 가져오기
 import React, { useState } from 'react'
 import axios from 'axios';
+import StatisticsDataTable from './stats-data-table';
 
 // dayjs의 로케일을 한국어로 설정
 dayjs.locale('ko');
@@ -33,7 +34,7 @@ const Statistics = () => {
         isHome: isHome,
         day: dayjs(startDate).format('YYYY-MM-DD')
       }
-      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/stats/getWeekData`, data);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/stats/getWeekData`, data);
       
       if (Array.isArray(response.data)) {
         setStatsData(response.data);
@@ -101,6 +102,8 @@ const Statistics = () => {
           주간 조회
         </Button>
       </Box>
+
+      <StatisticsDataTable stats={statsData} />
     </Box>
   )
 }

@@ -8,6 +8,7 @@ import Statistics from './pages/stats/statistics'
 import Members from './pages/member/members'
 import Data from './pages/data'
 import FileUpload from './pages/fileUpload'
+import ExcelUpload from './pages/excel/excel-upload'
 
 function App() {
 
@@ -32,7 +33,7 @@ function App() {
           <Route path="/stats" element={<Statistics />} />
           <Route path="/members" element={<Members />} />
           <Route path="/data" element={<Data />} />
-          <Route path="/upload" element={<FileUpload />} />
+          <Route path="/upload" element={<ExcelUpload />} />
         </Routes>
       </Box>
     </>

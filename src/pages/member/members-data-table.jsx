@@ -9,7 +9,7 @@ const MemberDataTable = () => {
       useEffect(() => {
         const fetchMembers = async () => {
             try {
-                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/member/memberManage`);
+                const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/member/memberManage`);
 
                 if (Array.isArray(response.data)) {
                     setMembers(response.data);
