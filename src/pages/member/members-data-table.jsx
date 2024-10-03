@@ -1,13 +1,14 @@
-import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow, Typography, TextField, Select, MenuItem, Checkbox } from '@mui/material'
+import { Box, Button, Table, TableBody, TableCell, TableHead, TableRow, Typography, TextField, Select, MenuItem, Checkbox, CircularProgress } from '@mui/material'
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import _ from 'lodash';
 
-const MemberDataTable = () => {
+const MemberDataTable = ({addMember}) => {
     const [members, setMembers] = useState([]);
     const [editingMemberNo, setEditingMemberNo] = useState(null); // 현재 수정 중인 멤버 번호
     const [error, setError] = useState(null); // Error state
     const [loading, setLoading] = useState(true); // Loading state
+    const [circleLoading, setCircleLoading] = useState(false);
 
     useEffect(() => {
         const fetchMembers = async () => {
@@ -30,6 +31,9 @@ const MemberDataTable = () => {
         fetchMembers();
     }, []);
 
+    useEffect( () => {
+        setMembers(prevMembers => [...prevMembers, addMember]);
+    }, [addMember])
     const handleEditMember = (no) => {
         setEditingMemberNo(no); // 수정할 멤버의 번호를 설정
     };
@@ -41,7 +45,23 @@ const MemberDataTable = () => {
         setEditingMemberNo(null); // 수정 완료 후, 수정 모드를 종료
     };
 
-    const handleDeleteMember = (no) => {
+    const handleDeleteMember = async (no) => {
+        const name = _.get(_.find(members, { no: no }), 'member', undefined);
+        if(confirm(name + "삭제 하시겠습니까??")){
+            try {
+                const response = await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/api/member/delete/${no}`);
+                if (response.status === 200) {
+                    // 멤버 삭제가 성공했을 때 상태에서 해당 멤버를 제거
+                    setMembers(prevMembers => prevMembers.filter(member => member.no !== no));
+                    alert(`${name} 삭제 완료`);
+                } else {
+                    alert('멤버 삭제에 실패했습니다. 다시 시도해주세요.');
+                }
+            } catch (error) {
+                alert('멤버 삭제에 실패했습니다. 다시 시도해주세요.')
+            }finally{
+            }
+        }
         // 멤버 삭제 처리 로직
         console.log(`Delete member with no: ${no}`);
     };

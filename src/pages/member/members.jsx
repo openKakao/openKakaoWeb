@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   FormControl,
   InputLabel,
   MenuItem,
@@ -17,6 +18,8 @@ const Members = () => {
   const [newName, setNewName] = useState("");
   const [newGender, setNewGender] = useState("");
   const [newStats, setNewStats] = useState("");
+  const [circleLoading, setCircleLoading] = useState(false);
+  const [addMember, setAddMember] = useState({});
 
   const handleRegisterClick = () => {
     setShowRegistArea(!showRegistArea);
@@ -32,18 +35,19 @@ const Members = () => {
     };
 
     try {
+      setCircleLoading(true);
       // 서버로 POST 요청을 보내면서 newMemberData 객체 전달
       const response = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL}/api/member/regist`,
-        newMemberData
+        `${import.meta.env.VITE_API_BASE_URL}/api/member/regist`, newMemberData
       );
-
       if (response.status === 200) {
-        // 성공적으로 등록된 경우 처리 로직 (예: 테이블 새로고침 등)
-        alert("새 멤버 등록 성공:", response.data);
+        setAddMember(response.data);
+        alert("새 멤버 등록 성공");
       }
     } catch (e) {
       alert("멤버 등록 실패:", e);
+    }finally{
+      setCircleLoading(false);
     }
 
     // 로그로 출력 (등록된 데이터 확인용)
@@ -160,8 +164,29 @@ const Members = () => {
         </Button>
       </Box>
       <Box sx={{ marginTop: "10px", textAlign: "left" }}>
-        <MemberDataTable />
+        <MemberDataTable addMember={addMember}/>
       </Box>
+
+      {circleLoading && (
+        <Box
+          className="mask_area"
+          sx={{
+            position: "absolute",
+            zIndex: 9000,
+            backgroundColor: "rgba(0, 0, 0, 0.3)", // 불투명한 뒷 배경
+            left: 0,
+            top: 0,
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <CircularProgress />{" "}
+          {/* CircularProgress 컴포넌트 사용 */}
+        </Box>
+      )}
     </Box>
   );
 };
