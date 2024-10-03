@@ -73,12 +73,23 @@ const StatisticsDataTable = ({ stats }) => {
   };
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <TableContainer>
+      <TableContainer sx={{ overflowX: "auto", minWidth: '1000px' }}> {/* 가로 스크롤 추가 */}
         <Table
           sx={{
+            minWidth: 650,
             "& .MuiTableCell-root": {
-              padding: "5px", // 원하는 padding 값으로 변경
+              padding: "5px",
               paddingX: "10px",
+              fontSize: "0.875rem", // 기본 폰트 크기
+            },
+            "@media (max-width: 600px)": {
+              "& .MuiTableCell-root": {
+                padding: "2px", // 모바일에서는 패딩 더 줄이기
+                fontSize: "0.75rem", // 폰트 크기 더 작게
+              },
+              "& th, & td": {
+                whiteSpace: "nowrap", // 줄바꿈 방지
+              },
             },
           }}
         >
@@ -125,7 +136,7 @@ const StatisticsDataTable = ({ stats }) => {
                 avg,
                 item
               );
-
+              
               return (
                 <TableRow key={index} sx={{ backgroundColor: rowColor }}>
                   <TableCell>{item.person}</TableCell>
