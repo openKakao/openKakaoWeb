@@ -17,6 +17,7 @@ const Statistics = () => {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [statsData, setStatsData] = useState([]);
+  const [newStartDate, setNewStartDate] = useState('');
 
   const handleDateChange = (date) => {
       setStartDate(date);
@@ -38,6 +39,7 @@ const Statistics = () => {
       
       if (Array.isArray(response.data)) {
         setStatsData(response.data);
+        setNewStartDate(startDate);
       } else {
         setError('멤버 데이터 조회 실패');
       }
@@ -103,7 +105,7 @@ const Statistics = () => {
         </Button>
       </Box>
 
-      <StatisticsDataTable stats={statsData} />
+      <StatisticsDataTable stats={statsData} startDate={newStartDate} />
     </Box>
   )
 }
