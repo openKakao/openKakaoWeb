@@ -36,7 +36,11 @@ const StatisticsDataTable = ({ stats, startDate }) => {
     if (item.gender === 0 && item.home_flag === 0) {
       return "#b8cce4"; // gender가 0이고 home_flag가 0인 경우
     } else if (item.gender === 0 && item.home_flag === 1) {
-      return "#feff97"; // gender가 0이고 home_flag가 1인 경우
+      if (item.gender === 0 && (item.ban_flag === 1 || item.rest_flag === 1)){
+        return "#bf82f5";
+      }else{
+        return "#feff97"; // gender가 0이고 home_flag가 1인 경우
+      }
     } else if (item.gender === 1) {
       return "#fac090"; // gender가 1인 경우
     }
@@ -49,8 +53,7 @@ const StatisticsDataTable = ({ stats, startDate }) => {
     let failText = "";
 
     if (item.gender === 0) {
-      const threshold = item.twoNum_flag ? 80 : item.dawn_flag ? 50 : 150;
-
+      const threshold = item.ban_flag===1 || item.rest_flag===1 ? 0 : item.dawn_flag===1 ? 50 : item.twoNum_flag===1 ? 80 : 200;
       if (avg < threshold) {
         failText = "주간미달";
         backgroundColor = "#ee6284"; // 주간미달의 셀에만 색상을 적용
